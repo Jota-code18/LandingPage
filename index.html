@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UN!A por João Victor | Estudante de IA e seu Guia para o Futuro.</title>
+    <meta name="description" content="Acompanhe a jornada de João Victor, estudante de IA, e acesse o conteúdo de sua plataforma UN!A. Seu hub inicial para Deep Learning e Data Science.">
+    
+    <!-- Google Fonts for Futuristic Look: Orbitron (Titles) and Inter (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom Neon Colors and Font Configuration for Tailwind */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-purple': '#7F00FF', /* Ultra Violet */
+                        'neon-cyan': '#00FFFF',   /* Cyber Blue */
+                        'neon-magenta': '#FF00FF', /* Magenta */
+                        'neon-white': '#F0F0F0',
+                        'bg-dark': '#0A0A0A',
+                    },
+                    fontFamily: {
+                        'display': ['Orbitron', 'sans-serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-sm': '0 0 5px rgba(127, 0, 255, 0.5)',
+                        'neon-md': '0 0 15px rgba(0, 255, 255, 0.7)',
+                        'neon-lg': '0 0 25px rgba(255, 0, 255, 0.8), 0 0 50px rgba(127, 0, 255, 0.6)',
+                    }
+                }
+            }
+        }
+        
+        /* Custom Styles for Cyberpunk Aesthetic */
+        body {
+            background-color: #0A0A0A; /* Very Dark Background */
+            color: #F0F0F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hero Text Animation/Glow */
+        .neon-title {
+            text-shadow: 0 0 7px rgba(0, 255, 255, 0.8), 0 0 10px rgba(127, 0, 255, 0.6);
+            animation: flicker 1.5s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 1; text-shadow: 0 0 4px #00FFFF, 0 0 8px #FF00FF; }
+            50% { opacity: 0.95; text-shadow: none; }
+            100% { opacity: 1; text-shadow: 0 0 6px #7F00FF, 0 0 12px #00FFFF; }
+        }
+
+        /* Geometric Border Effect for Sections/Cards */
+        .cyber-border {
+            position: relative;
+            border: 1px solid rgba(127, 0, 255, 0.3); /* Base border */
+        }
+        .cyber-border::before {
+            content: "";
+            position: absolute;
+            top: -3px; left: -3px; right: -3px; bottom: -3px;
+            background: linear-gradient(45deg, #FF00FF, #7F00FF, #00FFFF);
+            opacity: 0.2;
+            filter: blur(5px);
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+        .cyber-border:hover::before {
+            opacity: 0.4;
+            filter: blur(8px);
+        }
+
+        /* Style the CTA button for Neon Glow */
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px #FF00FF;
+            border: 2px solid #00FFFF;
+            text-shadow: 0 0 5px #F0F0F0;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #00FFFF, 0 0 40px #7F00FF;
+            border-color: #7F00FF;
+        }
+        
+        /* Grid Background Pattern (Subtle) */
+        .grid-bg {
+            background-image: linear-gradient(to right, rgba(127, 0, 255, 0.1) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-bg-dark font-sans grid-bg min-h-screen">
+
+    <!-- 1. HEADER / SEÇÃO HERO -->
+    <header id="hero" class="relative pt-20 pb-24 md:pt-32 md:pb-40 text-center overflow-hidden">
+        
+        <!-- Abstract AI Visual (Simple SVG/Glow Placeholder) -->
+        <div class="absolute inset-0 z-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs>
+                    <filter id="glow">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="blur"></feGaussianBlur>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+                <!-- Central Node (AI Core) -->
+                <circle cx="50" cy="50" r="5" fill="#FF00FF" filter="url(#glow)"></circle>
+                <!-- Connecting Lines (Data Flow) -->
+                <line x1="10" y1="20" x2="50" y2="50" stroke="#00FFFF" stroke-width="0.5" filter="url(#glow)"/>
+                <line x1="90" y1="20" x2="50" y2="50" stroke="#00FFFF" stroke-width="0.5" filter="url(#glow)"/>
+                <line x1="50" y1="80" x2="50" y2="50" stroke="#7F00FF" stroke-width="0.5" filter="url(#glow)"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-6">
+            <!-- Título Principal (H1) -->
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-black mb-4 uppercase leading-tight neon-title">
+                UN!A: O Bootcamp do Futuro Começa Agora.
+            </h1>
+            <!-- Subtítulo de Apoio -->
+            <p class="text-neon-cyan text-xl md:text-2xl mb-10 font-light max-w-3xl mx-auto">
+                João Victor: Estudante de IA Inovador. Decifrando Redes Neurais e Construindo o Amanhã, Um Algoritmo Por Vez.
+            </p>
+            
+            <!-- CTA Primário -->
+            <a href="#cadastro" class="inline-block py-4 px-10 text-lg md:text-xl font-bold uppercase rounded-xl tracking-wider 
+                bg-neon-purple text-neon-white cta-button">
+                ACESSE O PRIMEIRO MÓDULO (Grátis!)
+            </a>
+            <p class="mt-4 text-xs text-gray-500">
+                Acesso imediato e gratuito. Sem spam.
+            </p>
+        </div>
+    </header>
+
+    <!-- 2. SEÇÃO VALUE PROPOSITION / A DOR E A SOLUÇÃO -->
+    <section id="proposta" class="py-20 bg-gray-900/50 cyber-border">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-neon-cyan mb-12">
+                A Tecnologia Não Espera: Sua Jornada de IA Também Não Deve Esperar.
+            </h2>
+            <p class="text-lg text-neon-white/80 max-w-4xl mx-auto mb-16">
+                A inteligência artificial é complexa, mas seu ponto de partida não precisa ser caótico. 
+                A UN!A nasce da necessidade de um hub focado, que elimina a curva de aprendizado desnecessária, 
+                oferecendo curadoria de conteúdo de alto impacto e o caminho direto para o domínio da IA, começando do zero.
+            </p>
+            
+            <!-- Destaques (Bullet Points) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left max-w-5xl mx-auto">
+                <div class="p-6 bg-bg-dark rounded-lg shadow-neon-sm border border-neon-purple/50">
+                    <span class="text-neon-magenta text-2xl mr-2 font-bold inline-block" style="text-shadow: 0 0 5px #FF00FF;">&gt;</span>
+                    <h3 class="inline text-xl font-bold mb-2">Nível Zero a Expert</h3>
+                    <p class="text-sm text-gray-400 mt-2">Conteúdo estruturado e sequencial para quem está começando, indo direto à aplicação prática.</p>
+                </div>
+                <div class="p-6 bg-bg-dark rounded-lg shadow-neon-sm border border-neon-cyan/50">
+                    <span class="text-neon-magenta text-2xl mr-2 font-bold inline-block" style="text-shadow: 0 0 5px #FF00FF;">&gt;</span>
+                    <h3 class="inline text-xl font-bold mb-2">Visão Prática</h3>
+                    <p class="text-sm text-gray-400 mt-2">Foco em projetos reais de Machine Learning e Deep Learning, não apenas teoria abstrata.</p>
+                </div>
+                <div class="p-6 bg-bg-dark rounded-lg shadow-neon-sm border border-neon-magenta/50">
+                    <span class="text-neon-magenta text-2xl mr-2 font-bold inline-block" style="text-shadow: 0 0 5px #FF00FF;">&gt;</span>
+                    <h3 class="inline text-xl font-bold mb-2">Comunidade UN!A</h3>
+                    <p class="text-sm text-gray-400 mt-2">Networking, suporte e resolução de bugs com outros entusiastas e o próprio João Victor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SEÇÃO CONHEÇA JOÃO VICTOR / TRAJETÓRIA -->
+    <section id="joao-victor" class="py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-neon-purple text-center mb-12">
+                O Criador do Sistema: João Victor
+            </h2>
+            
+            <div class="md:flex md:space-x-12 items-center">
+                
+                <!-- Mockup de Imagem Estilizada (Placeholder) -->
+                <div class="w-full md:w-1/3 mb-10 md:mb-0 text-center">
+                    <div class="w-48 h-48 mx-auto bg-neon-cyan/10 rounded-full border-4 border-neon-magenta shadow-neon-lg 
+                                flex items-center justify-center font-display text-neon-white text-3xl p-4 transform rotate-6">
+                        JV
+                    </div>
+                    <p class="mt-4 text-lg font-display text-neon-cyan">
+                        
+                    </p>
+                </div>
+
+                <!-- Corpo do Texto e Destaques -->
+                <div class="w-full md:w-2/3">
+                    <p class="text-lg text-neon-white/90 mb-8">
+                        "Como estudante, entendi a dificuldade de começar. A UN!A nasceu da necessidade de um hub focado, 
+                        que vai direto ao ponto, para acelerar sua entrada no universo da IA. Não se trata apenas de ler 
+                        documentação, mas sim de aplicar o conhecimento para construir algo real e impactante."
+                    </p>
+                    
+                    <h3 class="text-2xl font-display text-neon-cyan mb-4 border-b border-neon-purple/50 pb-2">
+                        Sistema em Aprendizado Ativo:
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <span class="p-3 text-center bg-neon-purple/20 border border-neon-purple rounded-lg text-sm shadow-neon-sm hover:bg-neon-purple/40 transition">
+                            Deep Learning
+                        </span>
+                        <span class="p-3 text-center bg-neon-cyan/20 border border-neon-cyan rounded-lg text-sm shadow-neon-sm hover:bg-neon-cyan/40 transition">
+                            NLP (Processamento de Linguagem Natural)
+                        </span>
+                        <span class="p-3 text-center bg-neon-magenta/20 border border-neon-magenta rounded-lg text-sm shadow-neon-sm hover:bg-neon-magenta/40 transition">
+                            Visão Computacional
+                        </span>
+                        <span class="p-3 text-center bg-gray-700/50 border border-gray-600 rounded-lg text-sm shadow-neon-sm hover:bg-gray-700 transition">
+                            ModelOps & Deploy
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SEÇÃO CONTEÚDO / O QUE O LEAD RECEBE E FORMULÁRIO -->
+    <section id="cadastro" class="py-20 bg-gray-900/50 cyber-border">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-neon-magenta text-center mb-16">
+                Seu Input de Dados: O que Você Acessa ao Entrar
+            </h2>
+
+            <!-- Estrutura em Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-16">
+                <!-- Card 1 -->
+                <div class="p-6 bg-bg-dark rounded-2xl shadow-neon-md border-2 border-neon-cyan/70 hover:scale-[1.02] transition duration-300">
+                    <div class="text-neon-cyan text-4xl mb-3">🛠️</div>
+                    <h3 class="font-display text-xl font-bold mb-2">Acesso a Aulas Piloto</h3>
+                    <p class="text-gray-400 text-sm">Decifre o primeiro desafio: Estruturas de Dados Essenciais em Python para IA.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-6 bg-bg-dark rounded-2xl shadow-neon-md border-2 border-neon-purple/70 hover:scale-[1.02] transition duration-300">
+                    <div class="text-neon-purple text-4xl mb-3">📚</div>
+                    <h3 class="font-display text-xl font-bold mb-2">E-book/Checklist Exclusivo</h3>
+                    <p class="text-gray-400 text-sm">"Os 5 Comandos de Python que Você Precisa para IA." Baixe e comece imediatamente.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-6 bg-bg-dark rounded-2xl shadow-neon-md border-2 border-neon-magenta/70 hover:scale-[1.02] transition duration-300">
+                    <div class="text-neon-magenta text-4xl mb-3">💬</div>
+                    <h3 class="font-display text-xl font-bold mb-2">Convite para a Comunidade</h3>
+                    <p class="text-gray-400 text-sm">Entre no canal privado (Discord/Telegram) e faça parte da rede de apoio.</p>
+                </div>
+            </div>
+            
+            <!-- Formulário de Lead (Integrado ao Estilo) -->
+            <div class="max-w-xl mx-auto p-8 rounded-xl bg-gray-900 border-4 border-neon-cyan/80 shadow-neon-lg">
+                <h3 class="text-2xl font-display text-center text-neon-white mb-6">
+                    QUERO DESBLOQUEAR ESTES RECURSOS
+                </h3>
+                <form id="leadForm" onsubmit="handleFormSubmission(event)" class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-neon-cyan mb-1">Nome de Usuário (Alias)</label>
+                        <input type="text" id="name" name="name" required 
+                               class="w-full p-3 bg-black/50 border border-neon-purple/70 rounded-lg text-neon-white 
+                               focus:outline-none focus:ring-2 focus:ring-neon-cyan shadow-neon-sm" 
+                               placeholder="Digite seu nome ou alias">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-neon-cyan mb-1">E-mail (Seu Endereço de Rede)</label>
+                        <input type="email" id="email" name="email" required 
+                               class="w-full p-3 bg-black/50 border border-neon-purple/70 rounded-lg text-neon-white 
+                               focus:outline-none focus:ring-2 focus:ring-neon-cyan shadow-neon-sm" 
+                               placeholder="seu_nome@servidor.com">
+                    </div>
+                    
+                    <button type="submit" class="w-full py-3 mt-4 text-lg font-bold uppercase rounded-xl tracking-wider 
+                        bg-neon-magenta text-neon-white cta-button">
+                        INICIAR DOWNLOAD DO PACOTE DE DADOS
+                    </button>
+                    
+                    <div id="messageBox" class="hidden p-4 text-center rounded-lg text-sm font-medium" role="alert"></div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SEÇÃO PROVA SOCIAL / CONFIANÇA -->
+    <section id="prova-social" class="py-20 text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-neon-cyan mb-8">
+                A Rede em Expansão
+            </h2>
+            <p class="text-xl italic text-gray-400 mb-10">
+                "O verdadeiro valor da inteligência artificial não está na sua complexidade, mas na sua acessibilidade."
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-gray-900/50 rounded-lg cyber-border border-neon-cyan/30">
+                    <span class="block text-4xl font-display font-bold text-neon-cyan mb-2">100+</span>
+                    <p class="text-sm text-gray-400">Algoritmos Decifrados e Documentados por João Victor.</p>
+                </div>
+                <div class="p-6 bg-gray-900/50 rounded-lg cyber-border border-neon-purple/30">
+                    <span class="block text-4xl font-display font-bold text-neon-purple mb-2">4.8/5</span>
+                    <p class="text-sm text-gray-400">Média de Satisfação com Tutoriais e Resumos Iniciais.</p>
+                </div>
+                <div class="p-6 bg-gray-900/50 rounded-lg cyber-border border-neon-magenta/30">
+                    <span class="block text-4xl font-display font-bold text-neon-magenta mb-2">99.9%</span>
+                    <p class="text-sm text-gray-400">Taxa de Resposta a Dúvidas na Comunidade (Beta).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SEÇÃO FOOTER / RODAPÉ -->
+    <footer class="bg-black border-t border-neon-cyan/20 pt-10 pb-6">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            
+            <div class="font-display text-3xl text-neon-white mb-6 tracking-widest" style="text-shadow: 0 0 5px #00FFFF;">
+                UN!A
+            </div>
+
+            <div class="flex justify-center space-x-6 text-sm mb-6">
+                <a href="#" class="text-gray-400 hover:text-neon-cyan transition">Política de Privacidade</a>
+                <a href="#" class="text-gray-400 hover:text-neon-cyan transition">Termos de Uso</a>
+                <a href="#hero" class="text-gray-400 hover:text-neon-cyan transition">Voltar ao Topo</a>
+            </div>
+
+            <!-- Ícones de Redes Sociais (Placeholder com SVGs simples) -->
+            <div class="flex justify-center space-x-6 mb-8">
+                <!-- LinkedIn -->
+                <a href="#" target="_blank" class="text-neon-purple hover:text-neon-magenta transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.513-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.784 7 2.453v6.782z"/></svg>
+                </a>
+                <!-- GitHub -->
+                <a href="#" target="_blank" class="text-neon-cyan hover:text-neon-magenta transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.082-.778.08-.763.08-.763 1.196.084 1.835 1.22 1.835 1.22 1.063 1.833 2.809 1.306 3.493.997.108-.775.417-1.305.762-1.603-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.537-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.045.138 3.006.404 2.291-1.552 3.298-1.23 3.298-1.23.655 1.652.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.923.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.8.576C20.564 21.797 24 17.301 24 12 24 5.373 18.627 0 12 0z"/></svg>
+                </a>
+                <!-- Opcional: Twitter/X -->
+                <a href="#" target="_blank" class="text-neon-cyan hover:text-neon-magenta transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.16-2.72.951.554 2.004.954 3.12 1.154-1.296 1.144-3.13 1.988-5.12 2.277-1.296-1.146-3.13-1.868-5.12-1.868-3.877 0-7.017 3.14-7.017 7.017 0 .548.064 1.077.172 1.583-5.83-1.248-11.02-6.175-14.5-12.75 0 1.09.29 2.128.802 3.033-.872-.029-1.693-.266-2.41-.664v.088c0 3.378 2.405 6.182 5.58 6.828-.584.159-1.202.24-1.83.24-.446 0-.877-.045-1.296-.124.887 2.76 3.447 4.77 6.477 4.838-2.396 1.875-5.393 2.99-8.682 2.99-.564 0-1.114-.035-1.655-.098 3.087 1.977 6.764 3.125 10.64 3.125 12.748 0 19.743-10.518 19.743-19.744 0-.301-.006-.599-.015-.898.808-.588 1.516-1.328 2.079-2.176z"/></svg>
+                </a>
+            </div>
+
+            <p class="text-xs text-gray-600">
+                UN!A © <span id="currentYear"></span>. Todos os direitos reservados. Projeto Piloto de João Victor, Estudante de IA.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year dynamically for footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        /**
+         * Simulates a non-blocking form submission and displays a confirmation message.
+         * IMPORTANT: In a real-world app, this would send data to an API/backend endpoint 
+         * (like Mailchimp, ActiveCampaign, etc.)
+         * @param {Event} event 
+         */
+        async function handleFormSubmission(event) {
+            event.preventDefault();
+            const form = event.target;
+            const messageBox = document.getElementById('messageBox');
+            const submitButton = form.querySelector('button[type="submit"]');
+            
+            // Collect Data
+            const name = form.elements['name'].value;
+            const email = form.elements['email'].value;
+
+            // Simple Validation Check
+            if (!name || !email) {
+                messageBox.classList.remove('hidden', 'bg-green-800', 'text-green-200');
+                messageBox.classList.add('bg-red-800', 'text-red-200');
+                messageBox.innerHTML = 'ERRO DE INPUT: Por favor, preencha todos os campos.';
+                return;
+            }
+
+            // Simulate Loading State
+            submitButton.disabled = true;
+            submitButton.textContent = 'TRANSMITINDO DADOS...';
+            submitButton.classList.remove('bg-neon-magenta', 'cta-button');
+            submitButton.classList.add('bg-gray-600', 'cursor-not-allowed');
+
+            // Simulate API Call (Delay)
+            await new Promise(resolve => setTimeout(resolve, 2000)); 
+
+            // Simulate Success Response
+            messageBox.classList.remove('hidden', 'bg-red-800', 'text-red-200');
+            messageBox.classList.add('bg-green-800', 'text-green-200', 'shadow-neon-sm');
+            messageBox.innerHTML = `SUCESSO! Pacote de dados enviado para <strong>${email}</strong>. Verifique sua caixa de entrada para acessar o primeiro módulo. Bem-vindo à rede, ${name}!`;
+
+            // Reset form and button after success
+            form.reset();
+            submitButton.disabled = false;
+            submitButton.textContent = 'RECURSOS ACESSADOS! (Aguarde a Confirmação)';
+            submitButton.classList.remove('bg-gray-600', 'cursor-not-allowed');
+            submitButton.classList.add('bg-neon-magenta', 'cta-button');
+        }
+    </script>
+</body>
+</html>
